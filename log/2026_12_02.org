@@ -1,0 +1,28 @@
+* git command for shared repo
+
+** details
+make a separate repo for shared dotfiles. learn a new way for git command on the daily routine so it will tracked automatically on different machines.
+
+** today's practice
+- ~git add -A <file>~ for record the removal
+- ~git restore --staged <file>~ to unstage file/folder.
+  Interestingly, I always use ~git add .~ the whole time whenever I want to commit, and sometimes there's more than one file so Idk how to make the comment LOL.
+- ~git -C ~/github/dotfiles-shared pull --rebase~ before editing configs
+
+** key takeaways
+learning git (and other things) is better when you really do the work. not reading the manual, like I used to with org. But manual is still important tho.
+
+** challenges
+*the daily routine from now on on shared dotfiles:*
+- On whichever machine you changed something:
+  ~cd ~/github/shared-dotfiles~
+  ~git add -A && git commit -m "describe the tweak" && git push~
+
+- On the other machine, before you start editing configs:
+  ~git -C ~/github/shared-dotfiles pull --rebase~
+
+** next steps
+- make sure to always make the backup for important files on git or via syncthing
+  - dotfiles, IT learning : git
+  - personal stuff : syncthing & external drive
+- always separate the machine-specific and shared dotfiles
