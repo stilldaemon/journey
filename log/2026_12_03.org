@@ -1,0 +1,22 @@
+* micro's journal configuration on both machines
+
+** details
+maximizing [[https:micro-editor.github.io][micro]] for journaling using shared repo on different machines.
+
+** today's practice
+1. make a script on ~/.local/bin/journal (example for arch):
+   #+begin_src
+   #!/bin/sh
+   exec kitty --start-as=fullscreen micro "$HOME/notes/roam/daily/$(LC_ALL=C date +%F-%a).org"
+   #+end_src
+2. make it executable with ~chmod +x ~/.local/bin/journal
+3. add this line to ~~/.bashrc:
+   ~export PATH="$HOME/.local/bin:$PATH"~
+4. then ~source ~~/.bashrc~ and reopen terminal.
+5. verify with ~which journal~ and it should print ~/$HOME/.local/bin/journal.
+#NOTES: from this step, make sure to make a symlink the journal on github for each machine since it has different path.
+1. Arch/Hyprland: edit hyprland.lua (see the config)
+2. antiX/IceWM: edit .icewm/keys (see the config)
+
+** key takeaways
+having the same config on different macines make me more detail about what I put on each and make sure nothing's broken.
