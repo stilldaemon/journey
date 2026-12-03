@@ -6,8 +6,9 @@ make a separate repo for shared dotfiles. learn a new way for git command on the
 ** today's practice
 - ~git add -A <file>~ for record the removal
 - ~git restore --staged <file>~ to unstage file/folder.
-  Interestingly, I always use ~git add .~ the whole time whenever I want to commit, and sometimes there's more than one file so Idk how to make the comment LOL.
-- ~git -C ~/github/dotfiles-shared pull --rebase~ before editing configs
+  Interestingly, I always use ~git add .~ the whole time whenever I want to commit, and sometimes there's more than one file so Idk how to make the comment LOL (it's okay tho just for the sake of the beauty of the contribution graph).
+  #NOTES: ~git add .~ stages the current dir, ~git add -A~ stages the whole repo.
+- ~git -C ~/github/shared-dotfiles pull --rebase --autostash~ before editing configs
 
 ** key takeaways
 learning git (and other things) is better when you really do the work. not reading the manual, like I used to with org. But manual is still important tho.
@@ -15,11 +16,14 @@ learning git (and other things) is better when you really do the work. not readi
 ** challenges
 *the daily routine from now on on shared dotfiles:*
 - On whichever machine you changed something:
-  ~cd ~/github/shared-dotfiles~
-  ~git add -A && git commit -m "describe the tweak" && git push~
+  #+begin_src sh
+  cd ~/github/shared-dotfiles
+  git add -A && git commit -m "describe the tweak" && git push
+  #+end_src
 
 - On the other machine, before you start editing configs:
-  ~git -C ~/github/shared-dotfiles pull --rebase~
+  ~git -C ~/github/shared-dotfiles pull --rebase --autostash~
+  it temporarily stashes uncommitted changes, rebases, then puts them back.
 
 ** next steps
 - make sure to always make the backup for important files on git or via syncthing
